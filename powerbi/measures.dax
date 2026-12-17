@@ -1,0 +1,53 @@
+// ===================================================================
+// DAX measures: Cloud Posture Dashboard
+// Tables expected: Findings (findings_enriched.csv) and DimDate (calendar.csv)
+// Create each one with: Home > New measure. Paste ONE measure at a time, press Enter.
+// ===================================================================
+
+// ---------- The five KPI cards from the dashboard design ----------
+Total Findings = COUNTROWS(Findings)
+
+Active Findings = CALCULATE(COUNTROWS(Findings), Findings[status_group] = "Active")
+
+Critical Findings = CALCULATE([Active Findings], Findings[severity] = "Critical")
+
+Resolved Findings = CALCULATE(COUNTROWS(Findings), Findings[status_group] = "Resolved")
+
+Avg Resolution Time (Days) = CALCULATE(AVERAGE(Findings[resolution_days]), Findings[status_group] = "Resolved")
+
+Resolution Target Met % = DIVIDE(CALCULATE(COUNTROWS(Findings), Findings[sla_met] = 1), [Resolved Findings])
+
+Accounts With Critical Issues = CALCULATE(DISTINCTCOUNT(Findings[account_id]), Findings[status_group] = "Active", Findings[severity] = "Critical")
+
+// ---------- New vs resolved (needs the two relationships to DimDate) ----------
+// "New" uses the ACTIVE relationship DimDate[date] -> Findings[detected_date]
+New Findings = COUNTROWS(Findings)
+
+// "Resolved In Period" switches to the INACTIVE relationship DimDate[date] -> Findings[resolved_date]
+Resolved In Period = CALCULATE(COUNTROWS(Findings), USERELATIONSHIP(DimDate[date], Findings[resolved_date]))
+
+Net Change = [New Findings] - [Resolved In Period]
+
+Open Backlog =
+VAR LastDate = MAX(DimDate[date])
+RETURN
+    CALCULATE(COUNTROWS(Findings), FILTER(ALL(DimDate), DimDate[date] <= LastDate))
+    - CALCULATE([Resolved In Period], FILTER(ALL(DimDate), DimDate[date] <= LastDate))
+
+// ---------- Remediation and risk ----------
+Remediation Progress % = DIVIDE([Resolved Findings], [Total Findings])
+
+Overdue Findings = CALCULATE(COUNTROWS(Findings), Findings[status_group] = "Active", Findings[is_overdue] = 1)
+
+Overdue % = DIVIDE([Overdue Findings], [Active Findings])
+
+Unassigned Findings = CALCULATE(COUNTROWS(Findings), Findings[status_group] = "Active", Findings[owner] = "Unassigned")
+
+Risk Points = CALCULATE(SUM(Findings[severity_points]), Findings[status_group] = "Active")
+
+Internet Exposed Findings = CALCULATE(COUNTROWS(Findings), Findings[status_group] = "Active", Findings[internet_exposed] = 1)
+
+Accounts Affected = DISTINCTCOUNT(Findings[account_id])
+
+// ---------- Colour helper for conditional formatting ----------
+Severity Color = SWITCH(SELECTEDVALUE(Findings[severity]), "Critical", "#D62728", "High", "#FF7F0E", "Medium", "#E6B800", "Low", "#1F77B4", "#7F7F7F")

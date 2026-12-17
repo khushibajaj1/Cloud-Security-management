@@ -1,0 +1,40 @@
+Calculated fields for the Cloud Posture Tableau dashboard
+==========================================================
+Create each with: Analysis menu > Create Calculated Field. Paste the name and the formula.
+Tableau usually shows field names with capitals and spaces (status_group -> Status Group,
+sla_met -> Sla Met, account_id -> Account Id). If a formula shows a red error, replace the [field]
+with the exact name in your Data pane.
+
+Name:    Active Flag
+Formula: IF [Status Group] = "Active" THEN 1 ELSE 0 END
+
+Name:    Critical Active Flag
+Formula: IF [Status Group] = "Active" AND [Severity] = "Critical" THEN 1 ELSE 0 END
+
+Name:    Active Findings
+Formula: SUM([Active Flag])
+
+Name:    Critical Findings
+Formula: SUM([Critical Active Flag])
+
+Name:    Avg Resolution Days
+Formula: AVG(IF [Status Group] = "Resolved" THEN [Resolution Days] END)
+
+Name:    Resolution Target Met %
+Formula: SUM(IF [Status Group] = "Resolved" THEN [Sla Met] END)
+         / SUM(IF [Status Group] = "Resolved" THEN 1 END)
+
+Name:    Accounts With Critical Issues
+Formula: COUNTD(IF [Status Group] = "Active" AND [Severity] = "Critical" THEN [Account Id] END)
+
+Name:    Overdue %
+Formula: SUM([Is Overdue]) / SUM([Active Flag])
+
+Name:    Unassigned Active
+Formula: SUM(IF [Status Group] = "Active" AND [Owner] = "Unassigned" THEN 1 END)
+
+Name:    Risk Points
+Formula: SUM(IF [Status Group] = "Active" THEN [Severity Points] END)
+
+Name:    Remediation Progress %
+Formula: SUM(IF [Status Group] = "Resolved" THEN 1 END) / COUNT([Finding Id])

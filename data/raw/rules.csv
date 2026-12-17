@@ -1,0 +1,29 @@
+rule_id,cloud,service,title,severity,category,iso_control,internet_exposure_possible,sensitive_data_related,frequency_weight
+R01,AWS,S3,S3 bucket allows public read access,Critical,Data protection,A.8.3,True,True,3.0
+R02,AWS,S3,S3 bucket default encryption disabled,Medium,Data protection,A.8.24,False,True,6.0
+R03,AWS,IAM,Root account has no MFA enabled,Critical,Identity,A.8.5,False,False,0.6
+R04,AWS,IAM,IAM user without MFA,High,Identity,A.8.5,False,False,7.0
+R05,AWS,EC2,Security group allows SSH (22) from 0.0.0.0/0,High,Network,A.8.20,True,False,6.0
+R06,AWS,EC2,Security group allows RDP (3389) from 0.0.0.0/0,Critical,Network,A.8.20,True,False,2.0
+R07,AWS,RDS,RDS instance is publicly accessible,Critical,Data protection,A.8.3,True,True,1.5
+R08,AWS,CloudTrail,CloudTrail not enabled in all regions,High,Logging & monitoring,A.8.15,False,False,2.0
+R09,AWS,EBS,EBS volume is not encrypted,Medium,Data protection,A.8.24,False,True,7.0
+R10,AWS,IAM,Access key not rotated in 90 days,Medium,Identity,A.5.17,False,False,8.0
+R11,AWS,VPC,VPC flow logs are disabled,Low,Logging & monitoring,A.8.15,False,False,6.0
+R12,AWS,Lambda,Lambda function has administrator-level permissions,High,Identity,A.8.2,False,False,3.0
+R13,Azure,Storage,Storage account allows public blob access,Critical,Data protection,A.8.3,True,True,2.5
+R14,Azure,Storage,Secure transfer (HTTPS) not required,Medium,Data protection,A.8.24,False,True,5.0
+R15,Azure,Network,NSG allows any inbound to management ports,High,Network,A.8.20,True,False,4.0
+R16,Azure,SQL,SQL server auditing is disabled,Medium,Logging & monitoring,A.8.15,False,False,5.0
+R17,Azure,KeyVault,Key Vault soft delete is disabled,Medium,Configuration,A.8.9,False,False,4.0
+R18,Azure,Compute,VM disks are not encrypted,Medium,Data protection,A.8.24,False,True,5.0
+R19,Azure,Entra ID,MFA not enforced for administrators,Critical,Identity,A.8.5,False,False,1.0
+R20,Azure,Monitor,Activity log retention below 90 days,Low,Logging & monitoring,A.8.15,False,False,5.0
+R21,GCP,Storage,Cloud Storage bucket is publicly accessible,Critical,Data protection,A.8.3,True,True,2.0
+R22,GCP,Compute,Firewall rule allows SSH from 0.0.0.0/0,High,Network,A.8.20,True,False,4.0
+R23,GCP,IAM,Service account key not rotated in 90 days,Medium,Identity,A.5.17,False,False,6.0
+R24,GCP,Cloud SQL,Cloud SQL instance has a public IP,High,Data protection,A.8.3,True,True,2.5
+R25,GCP,Logging,Audit logging not enabled for all services,High,Logging & monitoring,A.8.15,False,False,2.0
+R26,GCP,Compute,VM uses default service account with full access,High,Identity,A.8.2,False,False,3.0
+R27,GCP,BigQuery,BigQuery dataset is publicly accessible,Critical,Data protection,A.8.3,True,True,1.0
+R28,GCP,Compute,Disk not encrypted with customer-managed keys,Low,Data protection,A.8.24,False,True,4.0

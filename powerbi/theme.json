@@ -1,0 +1,10 @@
+{
+  "name": "Cloud Posture",
+  "dataColors": ["#1F77B4", "#D62728", "#FF7F0E", "#E6B800", "#2CA02C", "#9467BD", "#17BECF", "#7F7F7F"],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#1F77B4",
+  "good": "#2CA02C",
+  "bad": "#D62728",
+  "neutral": "#FF7F0E"
+}
