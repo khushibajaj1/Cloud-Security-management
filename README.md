@@ -7,11 +7,11 @@ This project turns that problem into a working analytics solution: a dataset of 
 
 ## Dashboards
 
-![Power BI dashboard](powerbi/PowerBI_Dashboard.png)
+![Power BI dashboard](powerbi/PoweBI_Dashboard.png)
 ![Tableau dashboard](tableau/Tableau_Dashboard.png)
 
-- Power BI: [`powerbi/Cloud_Posture_Dashboard.pbix`](powerbi/) (build guide: [`powerbi/README.md`](powerbi/README.md))
-- Tableau Public: [view the live dashboard]https://public.tableau.com/views/clouddashboard/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
+- Power BI: [`powerbi/Cloud_Posture_Dashboard.pbix`](powerbi/)
+- Tableau Public: https://public.tableau.com/views/clouddashboard/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
 
 
 ## Key findings
