@@ -4,15 +4,15 @@
 
 This project turns that problem into a working analytics solution: a dataset of cloud misconfiguration findings across **AWS, Azure and GCP**, analysed in **Python**, and presented in **Power BI** and **Tableau** dashboards with the KPIs a security lead needs (active findings, critical findings, mean time to resolve, resolution target met, accounts with critical issues).
 
-<!--
+
 ## Dashboards
 
-![Power BI dashboard](powerbi/dashboard.png)
-![Tableau dashboard](tableau/dashboard.png)
+![Power BI dashboard](powerbi/PowerBI_Dashboard.png)
+![Tableau dashboard](tableau/Tableau_Dashboard.png)
 
 - Power BI: [`powerbi/Cloud_Posture_Dashboard.pbix`](powerbi/) (build guide: [`powerbi/README.md`](powerbi/README.md))
-- Tableau Public: [view the live dashboard](PASTE-YOUR-TABLEAU-PUBLIC-LINK)
--->
+- Tableau Public: [view the live dashboard]https://public.tableau.com/views/clouddashboard/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
+
 
 ## Key findings
 
