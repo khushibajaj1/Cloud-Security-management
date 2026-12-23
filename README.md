@@ -13,6 +13,7 @@ This project turns that problem into a working analytics solution: a dataset of 
 - Power BI: [`powerbi/Cloud_Posture_Dashboard.pbix`](powerbi/)
 - Tableau Public: https://public.tableau.com/views/clouddashboard/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
 - Wireframing & Design: [`design/Cloud_Posture_Dashboard.pbix`](design/)
+- Figma wireframing link: https://www.figma.com/design/dKIG3Ys5QS6UGDXPQf5lmo/Untitled?node-id=43-2303&t=d44rIM2PBaxBmZoo-1
 
 
 ## Key findings
